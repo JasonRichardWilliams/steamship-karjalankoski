@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S/S Karjalankoski — Kuopion höyrylaiva vuodelta 1905</title>
+<meta name="description" content="S/S Karjalankoski — yksi Kuopion kauneimmista höyrylaivoista. Rakennettu 1905 Lehtoniemen konepajalla, yhä höyryämässä Kallavedellä.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2636;--navy2:#15364a;--brass:#c2974a;--brass2:#e0bd76;
+  --cream:#f5eede;--paper:#fbf8f1;--ink:#20303a;--muted:#5d6b74;
+  --line:rgba(20,40,55,.12);--serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+section{scroll-margin-top:80px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--brass)}
+.lede{font-size:1.18rem;color:var(--muted)}
+.btn{display:inline-block;background:var(--brass);color:#1c1305;font-weight:600;font-size:.95rem;padding:13px 26px;border-radius:2px;border:1px solid var(--brass);transition:.2s;cursor:pointer}
+.btn:hover{background:var(--brass2);border-color:var(--brass2)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(245,238,222,.5)}
+.btn-ghost:hover{background:rgba(245,238,222,.12);color:#fff}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+nav.scrolled{background:var(--navy);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1160px;margin:0 auto;padding:0 28px}
+.brand{font-family:var(--serif);font-weight:600;font-size:1.15rem;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.24em;color:var(--brass2);text-transform:uppercase}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{color:rgba(245,238,222,.86);font-size:.92rem;font-weight:500;transition:.2s}
+.nav-links a:hover{color:#fff}
+.lang{display:inline-flex;border:1px solid rgba(245,238,222,.4);border-radius:2px;overflow:hidden}
+.lang button{background:transparent;border:0;color:rgba(245,238,222,.7);font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brass);color:#1c1305}
+
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;background:#0a1b27}
+.hero-img{position:absolute;inset:0;background:url('images/ship.jpg') center 38%/cover no-repeat}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,30,.55) 0%,rgba(8,20,30,.25) 40%,rgba(8,20,30,.85) 100%)}
+.hero-in{position:relative;z-index:2;padding-bottom:8vh}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);margin:.2em 0 .25em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero .lede{color:rgba(245,238,222,.92);max-width:640px;font-size:1.22rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+
+.facts{background:var(--navy);color:var(--cream)}
+.facts-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.fact{padding:34px 18px;text-align:center;border-left:1px solid rgba(245,238,222,.12)}
+.fact:first-child{border-left:0}
+.fact .n{font-family:var(--serif);font-size:2.05rem;color:var(--brass2);font-weight:500;line-height:1}
+.fact .l{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,238,222,.62);margin-top:10px}
+
+.sec{padding:104px 0}
+.sec-head{max-width:700px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2rem,4vw,2.9rem);margin:.25em 0}
+
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.split p+p{margin-top:1.1em}
+.frame{border-radius:3px;overflow:hidden;box-shadow:0 24px 60px -28px rgba(14,38,54,.55);border:1px solid var(--line)}
+.frame figcaption{font-size:.78rem;color:var(--muted);padding:10px 14px;background:var(--cream)}
+
+.history{background:var(--cream)}
+.tl{position:relative;max-width:820px;margin:0 auto;padding-left:8px}
+.tl::before{content:"";position:absolute;left:88px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;display:grid;grid-template-columns:106px 1fr;gap:30px;padding:16px 0}
+.tl-year{font-family:var(--serif);font-weight:600;font-size:1.12rem;color:var(--brass);text-align:right;padding-top:2px}
+.tl-item::before{content:"";position:absolute;left:83px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--brass);border:3px solid var(--cream);box-shadow:0 0 0 1px var(--brass)}
+.tl-body h4{font-size:1.14rem;margin-bottom:3px}
+.tl-body p{color:var(--muted)}
+
+.engine{background:var(--navy);color:var(--cream)}
+.engine .sec-head h2{color:#fff}
+.engine .eyebrow{color:var(--brass2)}
+.eng-card{background:#0a1b27;border:1px solid rgba(245,238,222,.12);border-radius:6px;padding:22px}
+.eng-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.eng-bar label{font-size:.86rem;color:rgba(245,238,222,.7)}
+.eng-bar input[type=range]{flex:1;min-width:120px;accent-color:var(--brass)}
+.pp{width:42px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(245,238,222,.4);border-radius:3px;color:var(--cream);cursor:pointer;font-size:.8rem}
+.pp:hover{background:rgba(245,238,222,.12)}
+#rpmout{font-weight:600;color:var(--brass2);min-width:72px}
+.eng-leg{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;color:rgba(245,238,222,.72)}
+.eng-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:7px}
+.eng-side ul{list-style:none;display:grid;gap:14px;margin:6px 0 22px}
+.eng-side li{display:grid;grid-template-columns:24px 1fr;gap:12px;color:rgba(245,238,222,.88)}
+.eng-side li b{color:var(--brass2);font-family:var(--serif);font-weight:600}
+.eng-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.eng-photos figure{border:1px solid rgba(245,238,222,.14);border-radius:4px;overflow:hidden;background:#0a1b27}
+.eng-photos figcaption{font-size:.72rem;color:rgba(245,238,222,.6);padding:8px 10px}
+.eng-svg text{fill:#eadfca;font:500 13px var(--sans)}
+.eng-svg .eng-led{stroke:rgba(245,238,222,.35);stroke-width:1;stroke-dasharray:3 3}
+
+.fleet{background:var(--cream)}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px;position:relative}
+.fc h4{font-size:1.12rem;margin-bottom:2px}
+.fc .fc-y{font-size:.8rem;color:var(--brass);font-weight:600;letter-spacing:.04em;margin-bottom:12px}
+.fc ul{list-style:none;display:grid;gap:5px;font-size:.86rem;color:var(--muted)}
+.fc.is-this{border:2px solid var(--brass);background:#fffdf7}
+.fc-tag{position:absolute;top:14px;right:14px;font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--brass);color:#1c1305;padding:3px 9px;border-radius:2px}
+.fleet .note{font-size:.82rem;color:var(--muted);font-style:italic;margin-top:24px}
+
+.books-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.book{background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.book:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(14,38,54,.45)}
+.book-cover{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px;color:#fff;background:var(--c,#2a4a5e)}
+.book-cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:rgba(0,0,0,.22)}
+.book-cover .ct{font-family:var(--serif);font-weight:600;font-size:1.12rem;line-height:1.18;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.book-tag{position:absolute;top:12px;right:12px;font-size:.64rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.28);padding:4px 9px;border-radius:2px}
+.book-meta{padding:16px 18px}
+.book-meta .au{font-size:.82rem;color:var(--brass);font-weight:600;margin-bottom:6px}
+.book-meta p{font-size:.9rem;color:var(--muted)}
+.note{font-size:.82rem;color:var(--muted);font-style:italic;margin-top:26px}
+
+.gallery{background:var(--paper)}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.g{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.g img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.g:hover img{transform:scale(1.06)}
+.g figcaption{position:absolute;left:0;right:0;bottom:0;font-size:.74rem;color:#fff;padding:18px 12px 9px;background:linear-gradient(transparent,rgba(8,20,30,.78))}
+.g-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#ece2cd;border:1.5px dashed rgba(20,40,55,.28);color:var(--muted)}
+.g-ph span{font-size:.82rem;font-weight:500}
+.g-ph .plus{font-size:1.8rem;line-height:1;color:var(--brass)}
+.g img{cursor:zoom-in}
+#lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(8,20,30,.93);align-items:center;justify-content:center;cursor:zoom-out;padding:24px}
+#lightbox img{max-width:94vw;max-height:92vh;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+.cruises{background:var(--navy2);color:#fff;text-align:center}
+.cruises .sec-head{margin:0 auto 30px}
+.cruises h2{color:#fff;font-size:clamp(2rem,4vw,2.9rem)}
+.cruises p{color:rgba(245,238,222,.85);max-width:580px;margin:0 auto 28px}
+.cruises .meta{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin:30px 0 6px;font-size:.86rem;color:rgba(245,238,222,.7)}
+.cruises .meta b{display:block;font-family:var(--serif);font-size:1.5rem;color:var(--brass2);font-weight:500}
+
+footer{background:#08151f;color:rgba(245,238,222,.66);font-size:.86rem;padding:64px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:40px}
+footer h4{color:#fff;font-size:1rem;margin-bottom:14px}
+footer a:hover{color:var(--brass2)}
+footer ul{list-style:none;display:grid;gap:8px}
+.credits{border-top:1px solid rgba(245,238,222,.12);padding-top:22px;font-size:.74rem;color:rgba(245,238,222,.45);line-height:1.7}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:.78rem}
+
+@media(max-width:880px){
+  .nav-links{gap:14px}
+  .nav-links .navlink{display:none}
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .fact{border-left:0;border-top:1px solid rgba(245,238,222,.12)}
+  .split{grid-template-columns:1fr;gap:36px}
+  .eng-photos{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr;gap:28px}
+  .tl-item{grid-template-columns:70px 1fr;gap:18px}
+  .tl::before{left:60px}.tl-item::before{left:55px}
+  .sec{padding:72px 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a href="#top" class="brand">S/S Karjalankoski<small>est. 1905 · Kuopio</small></a>
+    <div class="nav-links">
+      <a class="navlink" href="#story" data-fi="Tarina" data-en="Story">Tarina</a>
+      <a class="navlink" href="#history" data-fi="Historia" data-en="History">Historia</a>
+      <a class="navlink" href="#engine" data-fi="Höyrykone" data-en="Engine">Höyrykone</a>
+      <a class="navlink" href="#fleet" data-fi="Laivasto" data-en="Fleet">Laivasto</a>
+      <a class="navlink" href="#gallery" data-fi="Galleria" data-en="Gallery">Galleria</a>
+      <a class="navlink" href="#cruises" data-fi="Risteilyt" data-en="Cruises">Risteilyt</a>
+      <span class="lang" role="group" aria-label="Kieli / Language">
+        <button id="lang-fi" aria-pressed="true">FI</button>
+        <button id="lang-en" aria-pressed="false">EN</button>
+      </span>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-img" role="img" aria-label="S/S Karjalankoski Kuopion satamassa"></div>
+  <div class="hero-in wrap">
+    <p class="eyebrow" data-fi="Sisävesihöyrylaiva · vuodesta 1905 · Kuopio" data-en="Inland steamship · since 1905 · Kuopio">Sisävesihöyrylaiva · vuodesta 1905 · Kuopio</p>
+    <h1>S/S Karjalankoski</h1>
+    <p class="lede" data-fi="Yksi Kuopion kauneimmista laivoista — rakennettu 1905 Lehtoniemen konepajalla ja yhä höyryämässä Kallaveden aalloilla." data-en="One of the most beautiful ships in Kuopio — built in 1905 at the Lehtoniemi yard, and still steaming on the waters of Kallavesi.">Yksi Kuopion kauneimmista laivoista — rakennettu 1905 Lehtoniemen konepajalla ja yhä höyryämässä Kallaveden aalloilla.</p>
+    <div class="hero-cta">
+      <a href="#history" class="btn" data-fi="Tutustu historiaan" data-en="Explore her history">Tutustu historiaan</a>
+      <a href="#cruises" class="btn btn-ghost" data-fi="Varaa risteily" data-en="Charter a cruise">Varaa risteily</a>
+    </div>
+  </div>
+</header>
+
+<section class="facts">
+  <div class="facts-grid">
+    <div class="fact"><div class="n">1905</div><div class="l" data-fi="Rakennettu" data-en="Built">Rakennettu</div></div>
+    <div class="fact"><div class="n">24,3 m</div><div class="l" data-fi="Pituus" data-en="Length">Pituus</div></div>
+    <div class="fact"><div class="n">125</div><div class="l" data-fi="Matkustajaa" data-en="Passengers">Matkustajaa</div></div>
+    <div class="fact"><div class="n">134 hv</div><div class="l" data-fi="Kompoundikone" data-en="Compound steam">Kompoundikone</div></div>
+    <div class="fact"><div class="n">Kuopio</div><div class="l" data-fi="Kotisatama" data-en="Home port">Kotisatama</div></div>
+  </div>
+</section>
+
+<section class="sec" id="story">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow" data-fi="Tarina" data-en="The story">Tarina</p>
+      <h2 data-fi="Järvihöyrylaiva, jolla on tarina" data-en="A lake steamer with a story">Järvihöyrylaiva, jolla on tarina</h2>
+      <p data-fi="Muuruvedellä vuonna 1897 perustettu Kosken Höyryvenhe Oy tilasi Lehtoniemen konepajalta matkustajahöyryn, ja liikenteen kasvaessa samalta telakalta tilattiin toinen, hieman suurempi ja hienommin sisustettu alus. Se valmistui keväällä 1905 ja sai nimen Karjalankoski. Laiva ajoi reittiä Kuopio–Karjalankoski ja tarjosi Juankosken ja Muuruveden asukkaille päivittäisen yhteyden kaupunkiin — sekä kuljetti paljon Juankosken tehtaiden rahtia." data-en="Founded at Muuruvesi in 1897, the company Kosken Höyryvenhe Oy ordered a passenger steamer from the Lehtoniemi yard — and as traffic grew, a second, slightly larger and more finely furnished ship from the same builder. She was completed in spring 1905 and named Karjalankoski, running the Kuopio–Karjalankoski route, giving the people of Juankoski and Muuruvesi their daily link to the city and carrying much of the Juankoski factories' freight.">Muuruvedellä vuonna 1897 perustettu Kosken Höyryvenhe Oy tilasi Lehtoniemen konepajalta matkustajahöyryn, ja liikenteen kasvaessa samalta telakalta tilattiin toinen, hieman suurempi ja hienommin sisustettu alus. Se valmistui keväällä 1905 ja sai nimen Karjalankoski. Laiva ajoi reittiä Kuopio–Karjalankoski ja tarjosi Juankosken ja Muuruveden asukkaille päivittäisen yhteyden kaupunkiin — sekä kuljetti paljon Juankosken tehtaiden rahtia.</p>
+      <p data-fi="Aikalaiset muistelivat, että &rdquo;ruoka Karjalankoskella oli hyvää ja maukasta, vaikkei ruokaryyppyjä tarjottukaan&rdquo;. Laiva korotettiin kaksikantiseksi vuonna 1914. Toukokuun yönä 1948 laivalla riehui tulipalo, jossa menehtyi aluksen päällikkö August Mertanen. Palanut laiva kunnostettiin ja rakennettiin puolitoistakantiseksi — sellaisena kuin se on yhä tänään." data-en="Contemporaries recalled that &ldquo;the food on the Karjalankoski was good and tasty, even if no schnapps was served.&rdquo; She was raised to two decks in 1914. On a night in May 1948 a fire broke out aboard, claiming the life of her captain, August Mertanen. The burned ship was restored and rebuilt with one-and-a-half decks — as she remains today.">Aikalaiset muistelivat, että &rdquo;ruoka Karjalankoskella oli hyvää ja maukasta, vaikkei ruokaryyppyjä tarjottukaan&rdquo;. Laiva korotettiin kaksikantiseksi vuonna 1914. Toukokuun yönä 1948 laivalla riehui tulipalo, jossa menehtyi aluksen päällikkö August Mertanen. Palanut laiva kunnostettiin ja rakennettiin puolitoistakantiseksi — sellaisena kuin se on yhä tänään.</p>
+      <p data-fi="Säännöllinen reittiliikenne päättyi kesän 1957 jälkeen, ja vuosikymmenten ajan laiva vaihtoi omistajaa Savonlinnasta Helsinkiin ja Etelä-Saimaalle saakka — välillä se oli vähällä saada nimekseen Apollo. Läpi kaikkien vaiheiden se säilyi höyrylaivana. Nyt Karjalankoski on täysin kunnostettuna jälleen kotonaan Kuopiossa." data-en="Scheduled service ended after the summer of 1957, and for decades the ship changed hands from Savonlinna to Helsinki and southern Saimaa — at one point nearly renamed Apollo. Through every chapter she stayed a steamship. Today, fully restored, the Karjalankoski is home again in Kuopio.">Säännöllinen reittiliikenne päättyi kesän 1957 jälkeen, ja vuosikymmenten ajan laiva vaihtoi omistajaa Savonlinnasta Helsinkiin ja Etelä-Saimaalle saakka — välillä se oli vähällä saada nimekseen Apollo. Läpi kaikkien vaiheiden se säilyi höyrylaivana. Nyt Karjalankoski on täysin kunnostettuna jälleen kotonaan Kuopiossa.</p>
+    </div>
+    <figure class="frame">
+      <img src="images/ship2.jpg" alt="S/S Karjalankoski">
+      <figcaption data-fi="Karjalankoski Kallavedellä. Kuva: Suomen Höyrypursiseura." data-en="The Karjalankoski on Kallavesi. Photo: Suomen Höyrypursiseura.">Karjalankoski Kallavedellä. Kuva: Suomen Höyrypursiseura.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec history" id="history">
+  <div class="wrap">
+    <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <p class="eyebrow" data-fi="Historia" data-en="History">Historia</p>
+      <h2 data-fi="Vuodesta 1905 tähän päivään" data-en="From 1905 to today">Vuodesta 1905 tähän päivään</h2>
+    </div>
+    <figure class="frame hist-photo" style="display:none;max-width:720px;margin:0 auto 44px">
+      <img src="images/history-1914.jpg" alt="Karjalankoski 1914" onload="this.closest('.hist-photo').style.display=''">
+      <figcaption data-fi="Karjalankoski kaksikantiseksi korotettuna kesällä 1914 Kuopion satamassa. Työ tehtiin Varkauden konepajalla ja maksoi 32 000 markkaa; uudistettu alus sai ottaa 187 matkustajaa. (KKM/SLHY)" data-en="Karjalankoski raised to two decks in summer 1914 at Kuopio harbour. The work was done at the Varkaus yard and cost 32,000 marks; the rebuilt ship could carry 187 passengers. (KKM/SLHY)">Karjalankoski kaksikantiseksi korotettuna kesällä 1914 Kuopion satamassa. Työ tehtiin Varkauden konepajalla ja maksoi 32 000 markkaa; uudistettu alus sai ottaa 187 matkustajaa. (KKM/SLHY)</figcaption>
+    </figure>
+    <div class="tl">
+      <div class="tl-item"><div class="tl-year">1897</div><div class="tl-body"><h4 data-fi="Yhtiö perustetaan" data-en="The company is founded">Yhtiö perustetaan</h4><p data-fi="Kosken Höyryvenhe Oy aloittaa Muuruvedellä." data-en="Kosken Höyryvenhe Oy is founded at Muuruvesi.">Kosken Höyryvenhe Oy aloittaa Muuruvedellä.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1905</div><div class="tl-body"><h4 data-fi="Karjalankoski valmistuu" data-en="Karjalankoski is completed">Karjalankoski valmistuu</h4><p data-fi="Lehtoniemen konepajalta — yksi Kuopion kauneimmista laivoista." data-en="From the Lehtoniemi yard — one of Kuopio's most beautiful ships.">Lehtoniemen konepajalta — yksi Kuopion kauneimmista laivoista.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1906</div><div class="tl-body"><h4 data-fi="Kilpailija Salmi" data-en="A rival, the Salmi">Kilpailija Salmi</h4><p data-fi="Salmi-laiva tulee reitin kilpailijaksi." data-en="The steamer Salmi enters as a competitor on the route.">Salmi-laiva tulee reitin kilpailijaksi.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1914</div><div class="tl-body"><h4 data-fi="Toinen kansi" data-en="A second deck">Toinen kansi</h4><p data-fi="Laiva korotetaan kaksikantiseksi Varkauden konepajalla (32 000 mk) — nyt se saa ottaa 187 matkustajaa." data-en="Raised to two decks at the Varkaus yard (32,000 marks) — now licensed for 187 passengers.">Laiva korotetaan kaksikantiseksi Varkauden konepajalla (32 000 mk) — nyt se saa ottaa 187 matkustajaa.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1932</div><div class="tl-body"><h4 data-fi="Kallansillat" data-en="The Kallansilta bridges">Kallansillat</h4><p data-fi="Sillat ja autoistuminen vähentävät matkustajia." data-en="Bridges and the rise of the motor car cut passenger numbers.">Sillat ja autoistuminen vähentävät matkustajia.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1948</div><div class="tl-body"><h4 data-fi="Tulipalo" data-en="Fire aboard">Tulipalo</h4><p data-fi="Päällikkö August Mertanen menehtyy; laiva rakennetaan puolitoistakantiseksi." data-en="Captain August Mertanen dies; the ship is rebuilt with one-and-a-half decks.">Päällikkö August Mertanen menehtyy; laiva rakennetaan puolitoistakantiseksi.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1957</div><div class="tl-body"><h4 data-fi="Reittiliikenne päättyy" data-en="Scheduled service ends">Reittiliikenne päättyy</h4><p data-fi="Laiva jää seisomaan kesän jälkeen." data-en="She is laid up after the summer.">Laiva jää seisomaan kesän jälkeen.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1962</div><div class="tl-body"><h4 data-fi="Savonlinnaan" data-en="To Savonlinna">Savonlinnaan</h4><p data-fi="Raskasöljypolttimet ja reitti Savonlinna–Joensuu." data-en="Heavy-oil burners and the Savonlinna–Joensuu route.">Raskasöljypolttimet ja reitti Savonlinna–Joensuu.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1967–68</div><div class="tl-body"><h4 data-fi="Lähes &rdquo;Apollo&rdquo;" data-en="Almost &ldquo;Apollo&rdquo;">Lähes &rdquo;Apollo&rdquo;</h4><p data-fi="Saimaan Laivamatkat, sitten Helsinki — suunniteltu nimi Apollo." data-en="Saimaan Laivamatkat, then Helsinki — to be renamed Apollo.">Saimaan Laivamatkat, sitten Helsinki — suunniteltu nimi Apollo.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1976</div><div class="tl-body"><h4 data-fi="Takaisin Saimaalle" data-en="Back to Saimaa">Takaisin Saimaalle</h4><p data-fi="Suosittu luostarireitti Saimaalla." data-en="The popular monastery route on Saimaa.">Suosittu luostarireitti Saimaalla.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1981</div><div class="tl-body"><h4 data-fi="Imatralle" data-en="To Imatra">Imatralle</h4><p data-fi="Lisää modernisointia, mutta yhä höyryllä." data-en="Further modernization — but still under steam.">Lisää modernisointia, mutta yhä höyryllä.</p></div></div>
+      <div class="tl-item"><div class="tl-year">1990–</div><div class="tl-body"><h4 data-fi="Yksityiskäyttöön" data-en="Into private hands">Yksityiskäyttöön</h4><p data-fi="Ensin Ristiinan vesille, lopulta kunnostettuna Kuopioon." data-en="First to the waters of Ristiina, finally restored in Kuopio.">Ensin Ristiinan vesille, lopulta kunnostettuna Kuopioon.</p></div></div>
+      <div class="tl-item"><div class="tl-year" data-fi="Tänään" data-en="Today">Tänään</div><div class="tl-body"><h4 data-fi="Perinnealus" data-en="A heritage steamer">Perinnealus</h4><p data-fi="Museoviraston rekisterissä; tilausristeilyjä Kuopiosta." data-en="In the Finnish Heritage Agency registry; charter cruises from Kuopio.">Museoviraston rekisterissä; tilausristeilyjä Kuopiosta.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec engine" id="engine">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-fi="Höyrykone" data-en="The steam engine">Höyrykone</p>
+      <h2 data-fi="Näin höyrykone toimii" data-en="How her engine works">Näin höyrykone toimii</h2>
+      <p class="lede" style="color:rgba(245,238,222,.82)" data-fi="Höyry skotlantilaisesta tuliputkikattilasta työntää mäntää; mäntä pyörittää kampea ja raskasta vauhtipyörää; lauhdutin muuttaa käytetyn höyryn takaisin vedeksi. Säädä nopeutta liukusäätimellä." data-en="Steam from a Scottish fire-tube boiler pushes a piston; the piston turns a crank and a heavy flywheel; a condenser turns the spent steam back into water. Drag the slider to change her speed.">Höyry skotlantilaisesta tuliputkikattilasta työntää mäntää; mäntä pyörittää kampea ja raskasta vauhtipyörää; lauhdutin muuttaa käytetyn höyryn takaisin vedeksi. Säädä nopeutta liukusäätimellä.</p>
+    </div>
+    <div class="split">
+      <div class="eng-card">
+        <div class="eng-bar">
+          <button class="pp" id="pp" aria-label="Tauko">❙❙</button>
+          <label for="rpm" data-fi="Koneen nopeus" data-en="Engine speed">Koneen nopeus</label>
+          <input id="rpm" type="range" min="0" max="200" step="1" value="90">
+          <span id="rpmout">90 r/min</span>
+        </div>
+        <svg class="eng-svg" width="100%" viewBox="0 0 680 384" role="img" aria-label="Liikkuva leikkauskuva laivahöyrykoneesta">
+          <polyline points="200,219 200,320 560,320 560,300" fill="none" stroke="#3f86bf" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <line x1="520" y1="338" x2="160" y2="338" stroke="#9aa1a6" stroke-width="3" stroke-dasharray="5 5"/>
+          <rect x="40" y="250" width="120" height="92" rx="10" fill="#b5532a" stroke="#7e3a1d" stroke-width="2"/>
+          <line x1="56" y1="272" x2="144" y2="272" stroke="#d98a4e" stroke-width="2"/>
+          <line x1="56" y1="288" x2="144" y2="288" stroke="#d98a4e" stroke-width="2"/>
+          <rect x="54" y="306" width="40" height="28" rx="4" fill="#e0962f"/>
+          <rect x="520" y="258" width="120" height="88" rx="10" fill="#3f86bf" stroke="#235a86" stroke-width="2"/>
+          <line x1="548" y1="272" x2="548" y2="332" stroke="#7fb0d6" stroke-width="2"/>
+          <line x1="568" y1="272" x2="568" y2="332" stroke="#7fb0d6" stroke-width="2"/>
+          <line x1="588" y1="272" x2="588" y2="332" stroke="#7fb0d6" stroke-width="2"/>
+          <line x1="608" y1="272" x2="608" y2="332" stroke="#7fb0d6" stroke-width="2"/>
+          <polyline points="95,250 95,112 150,112 150,118" fill="none" stroke="#d9772e" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="110" y="141" width="154" height="78" rx="8" fill="#8f99a1" stroke="#5b636a" stroke-width="2"/>
+          <rect x="124" y="150" width="140" height="60" fill="#9ba4ab"/>
+          <rect x="110" y="141" width="13" height="78" rx="3" fill="#7a838b"/>
+          <rect x="258" y="164" width="10" height="32" fill="#5b636a"/>
+          <rect x="140" y="116" width="96" height="26" rx="5" fill="#7f8890" stroke="#565d64" stroke-width="2"/>
+          <rect x="176" y="121" width="24" height="16" rx="2" fill="#5b636a"/>
+          <line x1="268" y1="166" x2="420" y2="166" stroke="#6f767c" stroke-width="4" stroke-linecap="round"/>
+          <line x1="268" y1="194" x2="420" y2="194" stroke="#6f767c" stroke-width="4" stroke-linecap="round"/>
+          <g id="fly">
+            <circle cx="470" cy="180" r="74" fill="none" stroke="#6f757c" stroke-width="12"/>
+            <circle cx="470" cy="180" r="60" fill="none" stroke="#565d64" stroke-width="2"/>
+            <line x1="470" y1="180" x2="536" y2="180" stroke="#6f757c" stroke-width="5"/>
+            <line x1="470" y1="180" x2="503" y2="237" stroke="#6f757c" stroke-width="5"/>
+            <line x1="470" y1="180" x2="437" y2="237" stroke="#6f757c" stroke-width="5"/>
+            <line x1="470" y1="180" x2="404" y2="180" stroke="#6f757c" stroke-width="5"/>
+            <line x1="470" y1="180" x2="437" y2="123" stroke="#6f757c" stroke-width="5"/>
+            <line x1="470" y1="180" x2="503" y2="123" stroke="#6f757c" stroke-width="5"/>
+          </g>
+          <line id="rod" x1="353" y1="180" x2="516" y2="180" stroke="#7b828a" stroke-width="8" stroke-linecap="round"/>
+          <line id="crank" x1="470" y1="180" x2="516" y2="180" stroke="#4c535a" stroke-width="8" stroke-linecap="round"/>
+          <circle id="pin" cx="516" cy="180" r="8" fill="#c2974a" stroke="#8a6a2c" stroke-width="1.5"/>
+          <rect id="chead" x="340" y="163" width="26" height="34" rx="3" fill="#9ba4ab" stroke="#5b636a" stroke-width="2"/>
+          <line id="prod" x1="353" y1="180" x2="246" y2="180" stroke="#6f767c" stroke-width="6" stroke-linecap="round"/>
+          <rect id="piston" x="231" y="154" width="30" height="52" rx="4" fill="#b9c0c6" stroke="#5b636a" stroke-width="2"/>
+          <circle cx="470" cy="180" r="9" fill="#565d64"/>
+          <line class="eng-led" x1="190" y1="112" x2="190" y2="140"/>
+          <text x="190" y="106" text-anchor="middle" data-fi="Sylinteri ja mäntä" data-en="Cylinder &amp; piston">Sylinteri ja mäntä</text>
+          <line class="eng-led" x1="330" y1="154" x2="353" y2="164"/>
+          <text x="326" y="150" text-anchor="middle" data-fi="Ristipää" data-en="Crosshead">Ristipää</text>
+          <line class="eng-led" x1="436" y1="154" x2="430" y2="176"/>
+          <text x="442" y="150" text-anchor="middle" data-fi="Kiertokanki" data-en="Connecting rod">Kiertokanki</text>
+          <text x="470" y="276" text-anchor="middle" data-fi="Kampiakseli ja vauhtipyörä" data-en="Crankshaft &amp; flywheel">Kampiakseli ja vauhtipyörä</text>
+          <text x="100" y="362" text-anchor="middle" data-fi="Höyrykattila" data-en="Boiler">Höyrykattila</text>
+          <text x="580" y="362" text-anchor="middle" data-fi="Lauhdutin" data-en="Condenser">Lauhdutin</text>
+        </svg>
+        <div class="eng-leg">
+          <span><i style="background:#d9772e"></i><span data-fi="Tuore höyry" data-en="Live steam">Tuore höyry</span></span>
+          <span><i style="background:#3f86bf"></i><span data-fi="Jäähdytysvesi" data-en="Cooling water">Jäähdytysvesi</span></span>
+          <span><i style="background:#8f99a1"></i><span data-fi="Liikkuvat osat" data-en="Moving parts">Liikkuvat osat</span></span>
+        </div>
+      </div>
+      <div class="eng-side">
+        <ul>
+          <li><b>1</b><span data-fi="<b>Kompoundikone.</b> Höyry tekee työn kahdesti — ensin korkeapainesylinterissä, sitten suuremmassa matalapainesylinterissä — saaden enemmän tehoa joka höyrykilosta." data-en="<b>A compound engine.</b> Steam works twice — first in a high-pressure cylinder, then again in a larger low-pressure one — drawing more power from every kilo of steam."><b>Kompoundikone.</b> Höyry tekee työn kahdesti — ensin korkeapainesylinterissä, sitten suuremmassa matalapainesylinterissä — saaden enemmän tehoa joka höyrykilosta.</span></li>
+          <li><b>2</b><span data-fi="<b>Noin 134 hevosvoimaa</b> jopa noin 200 kierroksella minuutissa — verkkaista nykymittapuulla, mutta järvihöyrylaivalle riittävää." data-en="<b>About 134 horsepower</b> at up to roughly 200 revolutions a minute — gentle by modern standards, but ample for a lake steamer."><b>Noin 134 hevosvoimaa</b> jopa noin 200 kierroksella minuutissa — verkkaista nykymittapuulla, mutta järvihöyrylaivalle riittävää.</span></li>
+          <li><b>3</b><span data-fi="<b>Skotlantilainen tuliputkikattila</b> kehittää höyryä 10 baarissa, polttaen kevyttä polttoöljyä." data-en="<b>A Scottish fire-tube boiler</b> raises steam at 10 bar, burning light fuel oil."><b>Skotlantilainen tuliputkikattila</b> kehittää höyryä 10 baarissa, polttaen kevyttä polttoöljyä.</span></li>
+          <li><b>4</b><span data-fi="<b>Lauhdutin</b> jäähdyttää käytetyn höyryn takaisin vedeksi, valmiina syötettäväksi kattilaan uudelleen." data-en="<b>A condenser</b> cools the spent steam back into water, ready to feed the boiler again."><b>Lauhdutin</b> jäähdyttää käytetyn höyryn takaisin vedeksi, valmiina syötettäväksi kattilaan uudelleen.</span></li>
+        </ul>
+        <div class="eng-photos">
+          <figure><img src="images/engine-photo.jpg" alt="Säilynyt laivahöyrykone"><figcaption data-fi="Säilynyt laivahöyrykone. Kuva: Sandstein, CC BY 3.0." data-en="A preserved marine steam engine. Photo: Sandstein, CC BY 3.0.">Säilynyt laivahöyrykone. Kuva: Sandstein, CC BY 3.0.</figcaption></figure>
+          <figure><img src="images/engine-diagram.jpg" alt="Laivakoneen kaiverrus, 1904"><figcaption data-fi="Laivakoneen kaiverrus, 1904. Vapaasti käytettävä." data-en="Marine engine engraving, 1904. Public domain.">Laivakoneen kaiverrus, 1904. Vapaasti käytettävä.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec fleet" id="fleet">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-fi="Laivasto" data-en="The fleet">Laivasto</p>
+      <h2 data-fi="Kuopion höyrylaivat tänään" data-en="Kuopio's steam fleet today">Kuopion höyrylaivat tänään</h2>
+      <p class="lede" data-fi="Karjalankoski ei höyryä yksin. Kuopion vesillä seilaa yhä kuuden historiallisen höyrylaivan laivasto." data-en="The Karjalankoski does not steam alone. A fleet of six historic steamers still sails the waters of Kuopio.">Karjalankoski ei höyryä yksin. Kuopion vesillä seilaa yhä kuuden historiallisen höyrylaivan laivasto.</p>
+    </div>
+    <div class="fleet-grid">
+      <article class="fc"><h4>Alina</h4><div class="fc-y">2006</div><ul><li>8,7 × 2,5 × 0,7 m</li><li data-fi="10 hv" data-en="10 hp">10 hv</li></ul></article>
+      <article class="fc is-this"><span class="fc-tag" data-fi="Tämä laiva" data-en="This ship">Tämä laiva</span><h4>Karjalankoski</h4><div class="fc-y">1905</div><ul><li>24,3 × 6,5 × 2,1 m</li><li data-fi="134 hv" data-en="134 hp">134 hv</li></ul></article>
+      <article class="fc"><h4>Pallas</h4><div class="fc-y">1923</div><ul><li>18,3 × 4,8 × 1,8 m</li><li data-fi="124 hv" data-en="124 hp">124 hv</li></ul></article>
+      <article class="fc"><h4>Parsifal</h4><div class="fc-y">1915</div><ul><li>21,3 × 4,9 × 2,0 m</li><li data-fi="173 hv" data-en="173 hp">173 hv</li></ul></article>
+      <article class="fc"><h4>Peura III</h4><div class="fc-y">1905</div><ul><li>12,2 × 3,0 × 1,5 m</li><li data-fi="43 hv" data-en="43 hp">43 hv</li></ul></article>
+      <article class="fc"><h4>Wipunen</h4><div class="fc-y">1907</div><ul><li>18,0 × 4,0 × 1,2 m</li><li data-fi="93 hv" data-en="93 hp">93 hv</li></ul></article>
+    </div>
+    <p class="note" data-fi="Lähde: &rdquo;Kuopion nykyiset höyrylaivat&rdquo;. Karjalankoski on laivaston pisin alus." data-en="Source: &ldquo;Kuopio's current steamships.&rdquo; The Karjalankoski is the longest vessel in the fleet.">Lähde: &rdquo;Kuopion nykyiset höyrylaivat&rdquo;. Karjalankoski on laivaston pisin alus.</p>
+  </div>
+</section>
+
+<section class="sec gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-fi="Galleria" data-en="Gallery">Galleria</p>
+      <h2 data-fi="Laiva ja sen koneisto" data-en="The ship &amp; her machinery">Laiva ja sen koneisto</h2>
+    </div>
+    <div class="g-grid" id="g-grid">
+      <figure class="g"><img src="images/ship.jpg" alt="S/S Karjalankoski Kuopion satamassa"><figcaption data-fi="Kuopion satamassa" data-en="At Kuopio harbour">Kuopion satamassa</figcaption></figure>
+      <figure class="g"><img src="images/ship2.jpg" alt="S/S Karjalankoski Kallavedellä"><figcaption data-fi="Matkalla Kallavedellä" data-en="Under way on Kallavesi">Matkalla Kallavedellä</figcaption></figure>
+      <figure class="g"><img src="images/engine-photo.jpg" alt="Laivahöyrykone"><figcaption data-fi="Laivahöyrykone" data-en="A marine steam engine">Laivahöyrykone</figcaption></figure>
+      <figure class="g"><img src="images/engine-diagram.jpg" alt="Konekaiverrus, 1904"><figcaption data-fi="Konekaiverrus, 1904" data-en="Engine engraving, 1904">Konekaiverrus, 1904</figcaption></figure>
+    </div>
+    <p class="note" id="g-note" data-fi="Pudota omat valokuvat kansioon images/gallery/ — ne ilmestyvät tähän galleriaan." data-en="Drop your own photos into the images/gallery/ folder — they'll appear in this gallery.">Pudota omat valokuvat kansioon images/gallery/ — ne ilmestyvät tähän galleriaan.</p>
+  </div>
+</section>
+
+<section class="sec cruises" id="cruises">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow" data-fi="Risteilyt &amp; tilaukset" data-en="Cruises &amp; charter">Risteilyt &amp; tilaukset</p>
+      <h2 data-fi="Varaa Karjalankoski" data-en="Charter the Karjalankoski">Varaa Karjalankoski</h2>
+    </div>
+    <p data-fi="Astu aidolle vuoden 1905 järvihöyrylaivalle yksityisristeilylle Kallaveden aalloille — juhliin, yritysvieraille, häihin tai hiljaiseen kesäiltaan höyryn voimin." data-en="Step aboard a genuine 1905 lake steamer for a private cruise on the waters of Kallavesi — for celebrations, company guests, weddings or a quiet summer evening under steam.">Astu aidolle vuoden 1905 järvihöyrylaivalle yksityisristeilylle Kallaveden aalloille — juhliin, yritysvieraille, häihin tai hiljaiseen kesäiltaan höyryn voimin.</p>
+    <div class="meta">
+      <div><b>125</b><span data-fi="vierasta" data-en="guests">vierasta</span></div>
+      <div><b>Kuopio</b><span data-fi="lähtösatama" data-en="departure harbour">lähtösatama</span></div>
+      <div><b>1905</b><span data-fi="alkuperäinen höyrylaiva" data-en="original steamer">alkuperäinen höyrylaiva</span></div>
+    </div>
+    <p style="margin-top:26px"><a href="mailto:info@karjalankoski.fi" class="btn" data-fi="Pyydä tarjous" data-en="Request a quote">Pyydä tarjous</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>S/S Karjalankoski</h4>
+        <p data-fi="Vuoden 1905 sisävesihöyrylaiva, rakkaudella höyryssä pidettynä Kuopion järvillä. Pala elävää suomalaista merenkulkuperintöä." data-en="A 1905 inland steamship, lovingly kept in steam on the lakes around Kuopio. A piece of living Finnish maritime heritage.">Vuoden 1905 sisävesihöyrylaiva, rakkaudella höyryssä pidettynä Kuopion järvillä. Pala elävää suomalaista merenkulkuperintöä.</p>
+      </div>
+      <div>
+        <h4 data-fi="Tutustu" data-en="Explore">Tutustu</h4>
+        <ul>
+          <li><a href="#story" data-fi="Tarina" data-en="Story">Tarina</a></li>
+          <li><a href="#history" data-fi="Historia" data-en="History">Historia</a></li>
+          <li><a href="#engine" data-fi="Höyrykone" data-en="Engine">Höyrykone</a></li>
+          <li><a href="#fleet" data-fi="Laivasto" data-en="Fleet">Laivasto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-fi="Perintö" data-en="Heritage">Perintö</h4>
+        <ul>
+          <li data-fi="Museoviraston perinnealusrekisteri" data-en="Finnish Heritage Agency registry">Museoviraston perinnealusrekisteri</li>
+          <li><a href="https://steamship.fi/kaikkilaivat/s-s-karjalankoski/" target="_blank" rel="noopener">Suomen Höyrypursiseura</a></li>
+          <li><a href="https://fi.wikipedia.org/wiki/S/S_Karjalankoski" target="_blank" rel="noopener">Wikipedia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="credits">
+      <span data-fi="Kuvalähteet: " data-en="Image credits: ">Kuvalähteet: </span>
+      Kuopion satama — Mac Dreamstate, CC BY-SA 4.0 (Wikimedia Commons) · höyrykone — Sandstein, CC BY 3.0 · konekaiverrus (1904) public domain · järvikuva: Suomen Höyrypursiseura / steamship.fi.
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 S/S Karjalankoski · <span data-fi="konseptimalli" data-en="concept mockup">konseptimalli</span></span>
+      <span class="lang" role="group" aria-label="Kieli / Language">
+        <button class="lang-fi2" aria-pressed="true">FI</button>
+        <button class="lang-en2" aria-pressed="false">EN</button>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div id="lightbox"><img id="lightbox-img" alt=""></div>
+
+<script>
+(function(){
+  var lang='fi';
+  try{lang=localStorage.getItem('ssk_lang')||'fi';}catch(e){}
+  function fmtRpm(){var o=document.getElementById('rpmout');if(o)o.textContent=Math.round(rpm)+(lang==='fi'?' r/min':' rpm');}
+  function apply(l){
+    lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('[data-fi]').forEach(function(el){
+      var v=el.getAttribute('data-'+l);if(v!==null)el.innerHTML=v;
+    });
+    document.querySelectorAll('#lang-fi,.lang-fi2').forEach(function(b){b.setAttribute('aria-pressed',l==='fi');});
+    document.querySelectorAll('#lang-en,.lang-en2').forEach(function(b){b.setAttribute('aria-pressed',l==='en');});
+    updatePP();fmtRpm();
+    try{localStorage.setItem('ssk_lang',l);}catch(e){}
+  }
+  document.querySelectorAll('#lang-fi,.lang-fi2').forEach(function(b){b.addEventListener('click',function(){apply('fi');});});
+  document.querySelectorAll('#lang-en,.lang-en2').forEach(function(b){b.addEventListener('click',function(){apply('en');});});
+
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll);onScroll();
+
+  var ox=470,oy=180,rc=46,L=150,d=120;
+  var g=function(id){return document.getElementById(id);};
+  var fly=g('fly'),crank=g('crank'),pin=g('pin'),rod=g('rod'),chead=g('chead'),prod=g('prod'),piston=g('piston');
+  var theta=0,last=null,running=true,rpm=90,SPEED=0.8;
+  function updatePP(){var b=g('pp');if(!b)return;b.textContent=running?'❙❙':'►';b.setAttribute('aria-label',running?(lang==='fi'?'Tauko':'Pause'):(lang==='fi'?'Toista':'Play'));}
+  function frame(t){
+    if(last===null)last=t;var dt=(t-last)/1000;last=t;if(dt>0.1)dt=0.1;
+    if(running)theta+=(rpm/60)*SPEED*2*Math.PI*dt;
+    var s=Math.sin(theta),c=Math.cos(theta);
+    var pinx=ox+rc*c,piny=oy+rc*s;
+    var xC=ox+rc*c-Math.sqrt(L*L-rc*rc*s*s);
+    var px=xC-d;
+    fly.setAttribute('transform','rotate('+(theta*180/Math.PI).toFixed(1)+' '+ox+' '+oy+')');
+    crank.setAttribute('x2',pinx.toFixed(1));crank.setAttribute('y2',piny.toFixed(1));
+    pin.setAttribute('cx',pinx.toFixed(1));pin.setAttribute('cy',piny.toFixed(1));
+    rod.setAttribute('x1',xC.toFixed(1));rod.setAttribute('x2',pinx.toFixed(1));rod.setAttribute('y2',piny.toFixed(1));
+    chead.setAttribute('x',(xC-13).toFixed(1));
+    prod.setAttribute('x1',xC.toFixed(1));prod.setAttribute('x2',px.toFixed(1));
+    piston.setAttribute('x',(px-15).toFixed(1));
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  g('rpm').addEventListener('input',function(){rpm=+this.value;fmtRpm();});
+  g('pp').addEventListener('click',function(){running=!running;updatePP();});
+
+  var lbEl=document.getElementById('lightbox');
+  if(lbEl)lbEl.addEventListener('click',function(){this.style.display='none';});
+  (function buildGallery(){
+    var grid=document.getElementById('g-grid'),note=document.getElementById('g-note');
+    if(!grid)return;
+    function openLb(src){if(!lbEl)return;document.getElementById('lightbox-img').src=src;lbEl.style.display='flex';}
+    function attach(){[].forEach.call(grid.querySelectorAll('img'),function(im){im.style.cursor='zoom-in';im.onclick=function(){openLb(im.src);};});}
+    function render(list){grid.innerHTML='';list.forEach(function(f){var fig=document.createElement('figure');fig.className='g';var img=document.createElement('img');img.src='images/gallery/'+f;img.loading='lazy';img.alt='S/S Karjalankoski';fig.appendChild(img);grid.appendChild(fig);});if(note)note.style.display='none';attach();}
+    function tryManifest(){fetch('images/gallery/manifest.json').then(function(r){return r.ok?r.json():null;}).then(function(l){if(l&&l.length)render(l);else attach();}).catch(attach);}
+    fetch('api/gallery').then(function(r){return r.ok?r.json():null;}).then(function(l){if(l&&l.length)render(l);else tryManifest();}).catch(tryManifest);
+  })();
+
+  apply(lang);
+})();
+</script>
+</body>
+</html>
